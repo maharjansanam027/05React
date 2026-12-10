@@ -39,6 +39,8 @@ function showElement() {
 
 const element1 = showElement();
 
+const result = <>{element} {showElement()}</>
+
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
-root.render(element1);
+root.render(result);
