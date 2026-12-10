@@ -727,6 +727,7 @@ var _react = require("react");
 var _reactDefault = parcelHelpers.interopDefault(_react);
 var _client = require("react-dom/client");
 var _clientDefault = parcelHelpers.interopDefault(_client);
+const name = "sanam";
 // const element = React.createElement("h1",{},"Hello Coder Army");
 // const element = (
 //   <div>
@@ -744,10 +745,13 @@ const element = /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _jsxDevRuntime.Frag
                 backgroundColor: "green",
                 fontFamily: "cursive"
             },
-            children: "Hello Coder Army"
-        }, void 0, false, {
+            children: [
+                "Hello Coder Army ",
+                name
+            ]
+        }, void 0, true, {
             fileName: "app.js",
-            lineNumber: 19,
+            lineNumber: 21,
             columnNumber: 5
         }, undefined),
         /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
@@ -755,13 +759,39 @@ const element = /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _jsxDevRuntime.Frag
             children: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas accusamus consequatur laboriosam excepturi inventore quod!"
         }, void 0, false, {
             fileName: "app.js",
-            lineNumber: 20,
+            lineNumber: 22,
             columnNumber: 5
         }, undefined)
     ]
 }, void 0, true);
+// function based component
+function showElement() {
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+        children: [
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h1", {
+                children: "this is Function base component"
+            }, void 0, false, {
+                fileName: "app.js",
+                lineNumber: 34,
+                columnNumber: 9
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("p", {
+                children: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Officia nihil commodi corporis perferendis distinctio, dolorum harum, deleniti voluptates voluptatum ipsum quia."
+            }, void 0, false, {
+                fileName: "app.js",
+                lineNumber: 35,
+                columnNumber: 9
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "app.js",
+        lineNumber: 33,
+        columnNumber: 9
+    }, this);
+}
+const element1 = showElement();
 const root = (0, _clientDefault.default).createRoot(document.getElementById("root"));
-root.render(element);
+root.render(element1);
 
   $parcel$ReactRefreshHelpers$5fe5.postlude(module);
 } finally {
