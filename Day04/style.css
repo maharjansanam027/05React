@@ -1,66 +1,104 @@
-#root{
+/* Horizontal row of cards */
+#cardContainer {
   display: flex;
-  gap: 3px;
+  flex-direction: row;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
+  gap: 20px;
+  padding: 24px;
+  background-color: #fafafa;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
-
+/* Individual card */
 #card {
-  width: 300px; /* Matches your image width so there's no extra white space */
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  overflow: hidden; /* Clips the image corners to match the rounded border */
+  flex: 1 1 220px;
+  max-width: 260px;
+  box-sizing: border-box;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px;
+  overflow: hidden;
   background-color: #ffffff;
-  font-family: Arial, sans-serif;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-  cursor: pointer;
-  
+  display: flex;
+  flex-direction: column;
 }
 
 #card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Image container */
+#image {
+  width: 100%;
+  height: 250px;
+  background-color: #f3f4f6;
+  overflow: hidden;
 }
 
 #image img {
-  display: block; /* Removes the tiny gap underneath inline images */
   width: 100%;
-  height: 360px; /* Slightly shorter than 450px so the whole card fits on screen */
-  object-fit: cover; /* Prevents the photo from stretching or squishing */
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
 }
 
+#card:hover #image img {
+  transform: scale(1.04);
+}
+
+/* Text & button section */
 #cardDetails {
-  padding: 14px 16px;
+  padding: 16px 14px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 8px;
 }
 
+/* Item name */
 #heading {
-  margin: 0 0 6px;
-  font-size: 18px;
-  font-weight: 600;
-  text-transform: capitalize;
-  color: #282c3f;
-}
-
-#offer {
-  margin: 0 0 12px;
-  font-size: 20px;
-  font-weight: 800;
-  color: #ff3f6c; /* Myntra-style accent pink/red */
-}
-
-#shopnow {
-  display: inline-block;
   margin: 0;
-  padding: 8px 20px;
-  font-size: 13px;
+  font-size: 1.1rem;
   font-weight: 700;
+  color: #1f2937;
+  text-transform: capitalize;
+}
+
+/* Discount badge/text */
+#offer {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #e11d48;
+}
+
+/* Action button */
+#shopnow {
+  margin: 6px 0 0;
+  padding: 9px 22px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
   color: #ffffff;
-  background-color: #282c3f;
-  border-radius: 4px;
+  background-color: #111827;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+#shopnow:hover {
+  background-color: #e11d48;
+}
+
+#shopnow:active {
+  transform: scale(0.97);
 }
