@@ -32,10 +32,54 @@ const arr = [
     image:
       "https://i5.walmartimages.com/seo/Men-s-Casual-Dress-Oxfords-Shoes-Breathable-Knit-Leisure-Fashion-Sneakers-Lightweight-Comfortable-Walking-Shoes_50be9248-82b0-4513-ba6f-836d903729f5.a423a3bcd10e1edfe82c8389446e5d82.jpeg",
   },
+  {
+    cloth: "Kurta",
+    offer: "80-90%off",
+    image:
+      "https://i.pinimg.com/originals/6c/2a/58/6c2a587171f8fc2124e9e7b21d75e5cf.jpg",
+  },
+  {
+    cloth: "Hot Pant",
+    offer: "60-90%off",
+    image:
+      "https://d1flfk77wl2xk4.cloudfront.net/Assets/dshe-low-rise-plain-hot-pants-l-m-s/17/035/XXL_p0219403517.jpg",
+  },
+  {
+    cloth: "Half jeans",
+    offer: "90-94%off",
+    image:
+      "https://5.imimg.com/data5/SELLER/Default/2025/12/569732082/HU/SM/AZ/228118210/berry-blue-kids-denim-hot-pant-1000x1000.jpg",
+  },
+  {
+    cloth: "Coat",
+    offer: "40-50%off",
+    image:
+      "https://n.nordstrommedia.com/it/7b77da26-126f-4fa4-bd5a-ab9070ceecd5.jpeg?h=368&w=240&dpr=2",
+  },
 ];
 
 
+function Heading(){
+  return(
+    <>
+      <div className="heading">
+        <img src="https://cdn.iconscout.com/icon/free/png-256/free-myntra-icon-svg-download-png-2249158.png?f=webp" alt="" className="image"/>
 
+        <div className="options">
+          <button>MEN</button>
+          <button>WOMEN</button>
+          <button>KIDS</button>
+          <button>HOME</button>
+          <button>BEAUTY</button>
+          <button>GENZ</button>
+          <button>BEAUTY</button>
+        </div>
+        <input type="text" className="input" placeholder="Search for products,brands and more"/>
+        <button className="profile">profile</button>
+      </div>
+    </>
+  )
+}
 
 
 function Card(props) {
@@ -58,6 +102,7 @@ function Card(props) {
 function App() {
   return (
     <>
+    <Heading/>
 
     <div id="cardContainer">
       {arr.map((values, index) => (
