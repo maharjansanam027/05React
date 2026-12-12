@@ -1,6 +1,3 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-
 const arr = [
   {
     cloth: "T-shirt",
@@ -58,75 +55,4 @@ const arr = [
   },
 ];
 
-
-function Footer(){
-  return(
-    <>
-      <img src="https://assets.myntassets.com/f_webp,w_980,c_limit,fl_progressive,dpr_2.0/assets/images/2026/DECEMBER/3/b8a2a615b5024403a041f5b034be3a23.jpg" alt="" width="1500px" />
-    </>
-  )
-}
-
-function Heading(){
-  return(
-    <>
-      <div className="heading">
-        <img src="https://cdn.iconscout.com/icon/free/png-256/free-myntra-icon-svg-download-png-2249158.png?f=webp" alt="" className="image"/>
-
-        <div className="options">
-          <button>MEN</button>
-          <button>WOMEN</button>
-          <button>KIDS</button>
-          <button>HOME</button>
-          <button>BEAUTY</button>
-          <button>GENZ</button>
-          <button>BEAUTY</button>
-        </div>
-        <input type="text" className="input" placeholder="Search for products,brands and more"/>
-        <button className="profile">profile</button>
-      </div>
-    </>
-  )
-}
-
-
-function Card(props) {
-  return (
-    
-      <div id="card" style={{ border: "2px solid black" }}>
-        <div id="image">
-          <img src={props.image} alt="My image" />
-        </div>
-        <div id="cardDetails">
-          <h1 id="heading">{props.cloth}</h1>
-          <h3 id="offer">{props.offer}</h3>
-          <h2 id="shopnow">shop now</h2>
-        </div>
-      </div>
-      
-  );
-}
-
-function App() {
-  return (
-    <>
-    <Heading/>
-
-    <div id="cardContainer">
-      {arr.map((values, index) => (
-        <Card
-          image={values.image}
-          cloth={values.cloth}
-          offer={values.offer}
-          key={index}
-        />
-      ))}
-      </div>
-
-      <Footer/>
-    </>
-  );
-}
-const root = ReactDOM.createRoot(document.getElementById("root"));
-
-root.render(<App />);
+export default arr;
