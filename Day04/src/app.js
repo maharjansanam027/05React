@@ -10,6 +10,7 @@ function App() {
     <>
     <Heading/>
 
+    <button className="button">Sort low to high</button>
     <div id="cardContainer">
       {arr.map((values, index) => (
         <Card
