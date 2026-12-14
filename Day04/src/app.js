@@ -14,7 +14,16 @@ function App() {
   }
 
   function lessThan500(){
-    
+    let filtered = A.filter(values=>values.price<=500)
+    setA(filtered);
+  }
+  function moreThan1000(){
+    let filtered = A.filter(values=>values.price>=1000)
+    setA(filtered);
+  }
+
+  function resetFilter(){
+    setA(arr);
   }
   return (
     <>
@@ -22,6 +31,8 @@ function App() {
 
     <button className="button" onClick={sortPrice}>Sort low to high</button>
     <button className="button" onClick={lessThan500}>Less than 500</button>
+    <button className="button" onClick={moreThan1000}>More than 1000</button>
+    <button className="button" onClick={resetFilter}>Reset Filter</button>
     <div id="cardContainer">
       {A.map((values, index) => (
         <Card
