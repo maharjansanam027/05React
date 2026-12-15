@@ -1,24 +1,25 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import ReactDOM from 'react-dom/client'
+import Colourfull from './src/Component/Colorfull';
 
-function Colourful(){
+function Main(){
 
-    const [color, setColor] = useState("black");
+    const [count, setCount] = useState(0);
 
-    document.body.style.backgroundColor = color;
-    console.log("render");
+    console.log("Main executed");
+    
     
     return(
-        <div className="color-box">
-            <h1>BlackGround Color Changer</h1>
-            <button className='red' onClick={()=>setColor("red")}>Red</button>
-            <button className='blue' onClick={()=>setColor("blue")}>Blue</button>
-            <button className='orange' onClick={()=>setColor("orange")}>Orange</button>
-            <button className='pink' onClick={()=>setColor("pink")}>Pink</button>
-            <button className='green' onClick={()=>setColor("green")}>Green</button>
+        <>
+
+        <div className="counter">
+            <h1 className='head'>Count is {count}</h1>
+            <button className='button' onClick={()=>setCount(count+1)}>Increment</button>
         </div>
+        <Colourfull/>
+        </>
     )
 }
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(<Colourful/>)
+root.render(<Main/>)
