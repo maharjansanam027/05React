@@ -1,13 +1,29 @@
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 
 
 function Passwordgenerator(){
-    const [password, setPassword] = useState("kdhfjdhfdjfh");
-    const [length, setLength] = useState(20);
+    const [password, setPassword] = useState("");
+    const [length, setLength] = useState(10);
     const [numChanged, setNumChanged] = useState(false);
     const [charChanged, setCharChanged] = useState(false);
 
+    function generatePassword(){
+        let str = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        if(numChanged)
+            str+="0123456789"
+        if(charChanged)
+            str+="~!@#$%^&*()/*"
 
+        let pass = "";
+        for(let i = 0;i<length;i++){
+            pass+= str[Math.floor(Math.random()*str.length)]   
+        }
+        setPassword(pass);
+    }
+    
+    useEffect(()=>{
+        generatePassword();
+    },[length])
     return(
         <div className="container">
             <h1>{password}</h1>
@@ -15,9 +31,9 @@ function Passwordgenerator(){
                 <input type="range" min={5} max={50} value={length} onChange={(e)=>setLength(e.target.value)}/>
                 <label>Length ({length})</label>
 
-                <input type="checkbox" defaultChecked={numChanged}/>
+                <input type="checkbox" defaultChecked={numChanged} onChange={()=>setNumChanged(!numChanged)}/>
                 <label>Number</label>
-                <input type="checkbox" defaultChecked={charChanged}/>
+                <input type="checkbox" defaultChecked={charChanged} onChange={()=>setCharChanged(!charChanged)}/>
                 <label>Character</label>
             </div>
         </div>
