@@ -8,7 +8,7 @@ function Passwordgenerator(){
     const [charChanged, setCharChanged] = useState(false);
 
     function generatePassword(){
-        let str = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        let str = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXxYZ"
         if(numChanged)
             str+="0123456789"
         if(charChanged)
