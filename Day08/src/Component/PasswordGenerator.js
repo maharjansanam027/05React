@@ -21,16 +21,16 @@ function Passwordgenerator(){
             pass+= str[Math.floor(Math.random()*str.length)]   
         }
         setPassword(pass);
-    },[length,numChanged,charChanged])
+    },[length,numChanged,charChanged,button])
         
     
     useEffect(()=>{
         generatePassword();
-    },[length,numChanged,charChanged])
+    },[length,numChanged,charChanged,button])
     return(
         <div className="container">
             <h1>{password}</h1>
-            <button>Generate password {length}</button>
+            <button onClick={()=>setButton(!button)}>Generate password {length}</button>
             <div className="down">
                 <input type="range" min={5} max={50} value={length} onChange={(e)=>setLength(e.target.value)}/>
                 <label>Length ({length})</label>
