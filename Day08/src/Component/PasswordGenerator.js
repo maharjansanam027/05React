@@ -23,7 +23,7 @@ function Passwordgenerator(){
     
     useEffect(()=>{
         generatePassword();
-    },[length])
+    },[length,numChanged,charChanged])
     return(
         <div className="container">
             <h1>{password}</h1>
