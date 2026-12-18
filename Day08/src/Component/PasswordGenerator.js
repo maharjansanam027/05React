@@ -6,6 +6,7 @@ function Passwordgenerator(){
     const [length, setLength] = useState(10);
     const [numChanged, setNumChanged] = useState(false);
     const [charChanged, setCharChanged] = useState(false);
+    const [button, setButton] = useState(false);
 
 
     const generatePassword = useCallback(()=>{
@@ -29,6 +30,7 @@ function Passwordgenerator(){
     return(
         <div className="container">
             <h1>{password}</h1>
+            <button>Generate password {length}</button>
             <div className="down">
                 <input type="range" min={5} max={50} value={length} onChange={(e)=>setLength(e.target.value)}/>
                 <label>Length ({length})</label>
