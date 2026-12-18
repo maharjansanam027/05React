@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React, {useCallback, useEffect, useState} from 'react'
 
 
 function Passwordgenerator(){
@@ -7,7 +7,8 @@ function Passwordgenerator(){
     const [numChanged, setNumChanged] = useState(false);
     const [charChanged, setCharChanged] = useState(false);
 
-    function generatePassword(){
+
+    const generatePassword = useCallback(()=>{
         let str = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXxYZ"
         if(numChanged)
             str+="0123456789"
@@ -19,7 +20,8 @@ function Passwordgenerator(){
             pass+= str[Math.floor(Math.random()*str.length)]   
         }
         setPassword(pass);
-    }
+    },[length,numChanged,charChanged])
+        
     
     useEffect(()=>{
         generatePassword();
