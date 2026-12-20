@@ -11,5 +11,5 @@ function greet(){
     return meet();
 }
 
-let num = greet;
+let num = greet();
 num();
