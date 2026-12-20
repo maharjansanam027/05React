@@ -1,6 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import Heading from './Component/Heading';
+import Body from './Component/Body';
 
 function GethubProfile(){
 
@@ -11,6 +12,7 @@ function GethubProfile(){
     return(
         <>
             <Heading/>
+            <Body/>
         </>
     )
 }
