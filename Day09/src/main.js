@@ -12,6 +12,7 @@ function GethubProfile(){
     return(
         <>
             <Heading/>
+            
             <Body/>
         </>
     )

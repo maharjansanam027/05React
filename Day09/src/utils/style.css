@@ -99,3 +99,57 @@ body {
   color: #ffffff;
   border-color: #1f6feb;
 }
+
+.section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.label {
+  order: -1; /* Moves "Input No" before the input box */
+  font-size: 1rem;
+  font-weight: 500;
+  color: #c9d1d9;
+}
+
+.input {
+  padding: 10px 14px;
+  width: 200px;
+  font-size: 1rem;
+  color: #ffffff;
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input:focus {
+  border-color: #58a6ff;
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+}
+
+.generate {
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #238636; /* GitHub-style green button */
+  border: 1px solid rgba(240, 246, 252, 0.1);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.generate:hover {
+  background-color: #2ea043;
+}
+
+.generate:active {
+  transform: scale(0.97);
+}
