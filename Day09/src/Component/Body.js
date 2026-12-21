@@ -4,16 +4,24 @@ function Body() {
   const [profile, setProfile] = useState([])
   const [numberOfProfile, setNumberOfProfile] = useState(""); 
 
-  async function generateProfile() {
-    const responce = await fetch("https://api.github.com/users?per_page=10");
+  async function generateProfile(count) {
+
+
+    try{
+    const run = Math.floor(Math.random()*10000)
+    const responce = await fetch(`https://api.github.com/users?since=${run}&per_page=${count}`);
 
     const data = await responce.json();
-
     setProfile(data);
+    }
+    catch(error){
+      console.log(error);
+      
+    }
   }
 
   useEffect(() => {
-    generateProfile();
+    generateProfile(10);
   }, []);
 
   return (
@@ -28,7 +36,7 @@ function Body() {
           onChange={(e)=>setNumberOfProfile(e.target.value)}
         />
         <label className="label">Input No</label>
-        <button className="generate">Generate</button>
+        <button className="generate" onClick={()=>generateProfile(Number(numberOfProfile))}>Generate</button>
       </div>
       <div className="profiles">
         {profile.map((value) => {
