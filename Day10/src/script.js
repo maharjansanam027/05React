@@ -1,13 +1,15 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import Honey from './Component/Honey';
+import Stopwatch from './Component/Stopwatch';
 
 function Main(){
     return(
         <>
             {/* <Counter/> */}
 
-            <Honey/>
+            {/* <Honey/> */}
+
+            <Stopwatch/>
         </>
     )
 }
