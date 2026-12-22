@@ -4,7 +4,7 @@ function Counter(){
 
     const [count, setCount] = useState(0);
     // const [result, setResult] = useState("");
-    const [fibonumber, setFiboNumber] = useState(1)
+    const [fibonumber, setFiboNumber] = useState(0)
 
 function fibonacci(n) {
   if (n < 0) {
@@ -17,7 +17,9 @@ function fibonacci(n) {
 }
 
 
-let result = useMemo(()=>fibonacci(fibonumber),[fibonumber])
+// let result = useMemo(()=>fibonacci(fibonumber),[fibonumber])
+
+const result = fibonacci(fibonumber);
 
 // useEffect(()=>{
 //     setResult(Number(fibonacci(fibonumber)));
