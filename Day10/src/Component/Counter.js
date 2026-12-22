@@ -17,9 +17,9 @@ function fibonacci(n) {
 }
 
 
-// let result = useMemo(()=>fibonacci(fibonumber),[fibonumber])
+let result = useMemo(()=>fibonacci(fibonumber),[fibonumber])
 
-const result = fibonacci(fibonumber);
+// const result = fibonacci(fibonumber);
 
 // useEffect(()=>{
 //     setResult(Number(fibonacci(fibonumber)));

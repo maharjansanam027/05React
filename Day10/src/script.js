@@ -1,11 +1,13 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import Counter from './Component/Counter';
+import Honey from './Component/Honey';
 
 function Main(){
     return(
         <>
-            <Counter/>
+            {/* <Counter/> */}
+
+            <Honey/>
         </>
     )
 }
