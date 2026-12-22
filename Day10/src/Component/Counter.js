@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 function Counter(){
 
     const [count, setCount] = useState(0);
-    const [result, setResult] = useState("");
-    const [fibonumber, setFiboNumber] = useState(null)
+    // const [result, setResult] = useState("");
+    const [fibonumber, setFiboNumber] = useState(1)
 
 function fibonacci(n) {
   if (n < 0) {
@@ -16,9 +16,12 @@ function fibonacci(n) {
   return fibonacci(n - 1) + fibonacci(n - 2);
 }
 
-useEffect(()=>{
-    fibonacci();
-},[])
+
+let result = useMemo(()=>fibonacci(fibonumber),[fibonumber])
+
+// useEffect(()=>{
+//     setResult(Number(fibonacci(fibonumber)));
+// },[fibonumber])
 
     return(
         <>
