@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import ReactDOM from 'react-dom/client'
+import Increment from './Component/Increment';
 
 function App(){
 
@@ -8,7 +9,7 @@ function App(){
     return(
         <>
             <h1>Parent Counter is {count}</h1>
-            <button>Increment</button>
+            <Increment counts={count} setCount={setCount}/>
         </>
     )
 }
@@ -18,6 +19,4 @@ function App(){
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
 root.render(<App/>)
-
-export default App;
 
