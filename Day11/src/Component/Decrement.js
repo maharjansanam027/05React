@@ -1,8 +1,8 @@
 
-function Decrement(){
+function Decrement({counts,setCount}){
     return(
         <>
-            <button>Decrement</button>
+            <button onClick={()=>setCount(counts-1)}>Decrement</button>
         </>
     )
 }

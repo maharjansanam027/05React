@@ -5,13 +5,13 @@ import Decrement from './Component/Decrement';
 
 function App(){
 
-
+    const [count, setCount] = useState(0);
     
     return(
         <>
             <h1>Hello Coder Army Main parent</h1>
-            <Increment/>
-            <Decrement/>
+            <Increment counts={count} setCount={setCount}/>
+            <Decrement counts={count} setCount={setCount}/>
         </>
     )
 }
