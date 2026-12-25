@@ -4,10 +4,10 @@ import GlobalContext from '../global'
 
 function C(){
 
-    const data = useContext(GlobalContext);
+    const {count,setCount} = useContext(GlobalContext);
     return(
         <>
-            <h1>This is C. and taking global data {data}</h1>
+            <h1>This is C. and taking global data {count}</h1>
         </>
     )
 }

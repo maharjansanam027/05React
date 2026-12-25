@@ -1,10 +1,10 @@
 import B from "./B";
 
-function A({count,setCount}){
+function A(){
     return(
         <>
-            <h1>This is A group. count {count}</h1>
-            <B count={count} setCount={setCount}/>
+            <h1>This is A group. count</h1>
+            <B/>
         </>
     )
 }
