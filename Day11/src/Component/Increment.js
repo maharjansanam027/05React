@@ -1,9 +1,14 @@
+import { useState } from "react";
+import Decrement from "./Decrement";
 
-function Increment({counts,setCount}){
+function Increment(){
+
+    const [count, setCount] = useState(0);
     return(
         <>
-            <h3>Children parent {counts}</h3>
-            <button onClick={()=>setCount(counts+1)}>Increment</button>
+            <h3>Children parent Increment {count}</h3>
+            <button onClick={()=>setCount(count+1)}>Increment</button>
+            <Decrement/>
         </>
     )
 }
