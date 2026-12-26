@@ -4,6 +4,10 @@ import {BrowserRouter, Routes, Route, Link} from 'react-router'
 import Home from './Component/Home';
 import Contact from './Component/Contact';
 import About from './Component/About';
+import Details from './Component/Details';
+import Username from './Component/Username';
+import Zero from './Component/Zero';
+import Explanation from './Component/Explanation';
 
 function App(){
     return(
@@ -18,6 +22,11 @@ function App(){
                 <Route path='/' element={<Home/>}></Route>
                 <Route path='/contact' element={<Contact/>}></Route>
                 <Route path='/about' element={<About/>}></Route>
+                <Route path='/details' element={<Details/>}>
+                    <Route index element={<Zero/>}></Route>
+                    <Route path='username' element={<Username/>}></Route>
+                    <Route path='explain' element={<Explanation/>}></Route>
+                </Route>
             </Routes>
         </BrowserRouter>
         </>
