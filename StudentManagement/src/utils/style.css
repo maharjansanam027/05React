@@ -1,0 +1,141 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: #f3f4f6;
+  color: #111827;
+  padding: 2rem;
+}
+
+#root > div {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.65rem 1rem;
+  align-items: end;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Labels sit above their matching inputs in the grid */
+form label:nth-of-type(1) {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+form input:nth-of-type(1) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+form label:nth-of-type(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+form input:nth-of-type(2) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+form button {
+  grid-column: 3;
+  grid-row: 2;
+  padding: 0.65rem 1.15rem;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+form button:hover {
+  background-color: #1d4ed8;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.display {
+  margin-top: 1.75rem;
+}
+
+.display h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.85rem;
+  color: #1f2937;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  background-color: #f8fafc;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+}
+
+tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+@media (max-width: 640px) {
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  form label,
+  form input,
+  form button {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    width: 100%;
+  }
+}
