@@ -19,6 +19,7 @@ function App(){
             <Link to="/about">About</Link>
             <Link to="/contact">Contact</Link>
             <Link to="/details">Details</Link>
+            <Link to="/github">Github</Link>
         </nav>
             <Routes>
                 <Route path='/' element={<Home/>}></Route>
