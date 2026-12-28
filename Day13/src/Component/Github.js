@@ -10,11 +10,13 @@ export default function Github(){
         const data1 = await response.json();
 
         setProfile(data1);
+        console.log(data1);
+        
     }
 
-    useEffect(()=>{
-        fetchData();
-    },[])
+    // useEffect(()=>{
+    //     fetchData();
+    // },[])
     
     return(
         <>

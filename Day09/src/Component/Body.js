@@ -1,28 +1,9 @@
 import { useEffect, useState } from "react";
+import fetchData from "../fetchData";
 
 function Body() {
-  const [profile, setProfile] = useState([])
-  const [numberOfProfile, setNumberOfProfile] = useState(""); 
-
-  async function generateProfile(count) {
-    try{
-    const run = Math.floor(Math.random()*10000)
-    const responce = await fetch(`https://api.github.com/users?since=${run}&per_page=${count}`);
-
-    const data = await responce.json();
-    setProfile(data);
-    }
-    catch (err){
-      console.log(err);
-      
-    }
-  }
-
-
-  useEffect(() => {
-    generateProfile(10);
-  }, []);
-
+  
+  const {profile,numberOfProfile,setNumberOfProfile,generateProfile} = fetchData();
   return (
     <>
       <div className="section">
