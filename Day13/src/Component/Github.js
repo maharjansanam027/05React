@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router"
+import { Link, useNavigate, useParams } from "react-router"
 
 export default function Github(){
     const [profile, setProfile] = useState(null)
+    const [inputdata, setInputData] = useState("");
     const data = useParams();
+    const navigate = useNavigate();
 
     async function fetchData(){
+        if (!data.name) return;
         const response = await fetch(`https://api.github.com/users/${data.name}`)
         const data1 = await response.json();
 
@@ -14,17 +17,25 @@ export default function Github(){
         
     }
 
+    function handleSubmit() {
+    const username = inputdata.trim();
+    if (!username) return;
+
+    // 1. Change the route (this triggers useEffect automatically)
+    navigate(`/github/${username}`);
+    // 2. Optional: clear the input box
+    setInputData("");
+  } 
+
     useEffect(()=>{
         fetchData();
-    },[])
+    },[data.name])
     
     return(
         <>
         <div className="buttons">
-            <button className="btn">Sanam</button>
-            <button className="btn">Sahil</button>
-            <button className="btn">Mohan</button>
-            <button className="btn">Rohan</button>
+            <input type="text" value={inputdata} onChange={(e)=>setInputData(e.target.value)}/>
+            <button className="btn" onClick={handleSubmit}>Submit</button>
         </div>
             <div className="image">
                 <img src={profile?.avatar_url} alt="" className="img"/>
